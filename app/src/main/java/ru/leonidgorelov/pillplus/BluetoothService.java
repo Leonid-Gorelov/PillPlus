@@ -55,10 +55,10 @@ public class BluetoothService implements BroadcastReceiveListener {
         registerBluetoothReceiver();
         adapter = BluetoothAdapter.getDefaultAdapter();
 
-        connector = new BluetoothClassicConnector();
-        bluetoothScanner = new BluetoothScanner();
-        bluetoothDataChannel = new BluetoothDataChannel();
-        currentTimeSender = new CurrentTimeSender();
+        connector = bluetoothFactory.createConnector();
+        bluetoothScanner = bluetoothFactory.createScanner();
+        bluetoothDataChannel = bluetoothFactory.createDataChannel();
+        currentTimeSender = bluetoothFactory.createCurrentTimeSender();
 
         broadcastReceiveListeners = new BroadcastReceiveListener[]{connector, this};
 
