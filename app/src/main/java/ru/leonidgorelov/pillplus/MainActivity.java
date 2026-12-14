@@ -44,8 +44,7 @@ public class MainActivity extends AppCompatActivity {
         if (!hasPermissions()) {
             ActivityCompat.requestPermissions(this, neededPermissions(), REQUEST_PERMISSIONS_CODE);
         } else {
-            bluetoothService = new BluetoothService();
-            bluetoothService.init(this);
+            createBluetoothService();
         }
 
         binding.connectButton.setOnClickListener(view -> {
@@ -88,9 +87,15 @@ public class MainActivity extends AppCompatActivity {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults, deviceId);
 
         if (requestCode == REQUEST_PERMISSIONS_CODE) {
-            bluetoothService = new BluetoothService();
-            bluetoothService.init(this);
+            createBluetoothService();
         }
+    }
+
+    private void createBluetoothService() {
+        BluetoothFactory bluetoothFactory = new BluetoothFactory();
+
+        bluetoothService = new BluetoothService();
+        bluetoothService.init(this, bluetoothFactory);
     }
 
     private String[] neededPermissions() {

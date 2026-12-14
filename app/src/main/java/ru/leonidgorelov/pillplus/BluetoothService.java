@@ -10,7 +10,7 @@ import android.content.IntentFilter;
 import androidx.core.content.ContextCompat;
 
 public class BluetoothService implements BroadcastReceiveListener {
-    private Connectable bluetoothClassicConnector;
+    private Connectable connector;
     private BluetoothScanner bluetoothScanner;
     private BluetoothDataChannel bluetoothDataChannel;
     CurrentTimeSender currentTimeSender;
@@ -48,28 +48,28 @@ public class BluetoothService implements BroadcastReceiveListener {
     private BluetoothAdapter adapter;
     private BroadcastReceiveListener[] broadcastReceiveListeners;
 
-    public void init(Context context) {
+    public void init(Context context, BluetoothFactory bluetoothFactory) {
         this.context = context;
         //this.broadcastReceiveListeners = broadcastReceiveListeners;
 
         registerBluetoothReceiver();
         adapter = BluetoothAdapter.getDefaultAdapter();
 
-        bluetoothClassicConnector = new BluetoothClassicConnector();
+        connector = new BluetoothClassicConnector();
         bluetoothScanner = new BluetoothScanner();
         bluetoothDataChannel = new BluetoothDataChannel();
         currentTimeSender = new CurrentTimeSender();
 
-        broadcastReceiveListeners = new BroadcastReceiveListener[]{bluetoothClassicConnector, this};
+        broadcastReceiveListeners = new BroadcastReceiveListener[]{connector, this};
 
-        bluetoothClassicConnector.init(new DeviceConnectListener[]{bluetoothClassicConnector, bluetoothScanner, bluetoothDataChannel, currentTimeSender}, new DeviceDisconnectListener[]{bluetoothClassicConnector, bluetoothDataChannel});
-        bluetoothScanner.init(adapter, bluetoothClassicConnector);
+        connector.init(new DeviceConnectListener[]{connector, bluetoothScanner, bluetoothDataChannel, currentTimeSender}, new DeviceDisconnectListener[]{connector, bluetoothDataChannel});
+        bluetoothScanner.init(adapter, connector);
         currentTimeSender.init(this);
 
 
         for (BluetoothDevice device : adapter.getBondedDevices()) {
             if (BluetoothClassicConnector.TARGET_NAME.equals(device.getName())) {
-                bluetoothClassicConnector.connectOrPair(device);
+                connector.connectOrPair(device);
             }
         }
     }
@@ -91,17 +91,17 @@ public class BluetoothService implements BroadcastReceiveListener {
 
     @Override
     public void onReceive(BluetoothDevice device, String action, int state) {
-        if (bluetoothClassicConnector.isDeviceEquals(device)) {
+        if (connector.isDeviceEquals(device)) {
             handleBondState(device, state);
         }
     }
 
     private void handleBondState(BluetoothDevice device, int state) {
-        if (bluetoothClassicConnector.isConnected() || bluetoothClassicConnector.isConnecting() || state != BluetoothDevice.BOND_BONDED) {
+        if (connector.isConnected() || connector.isConnecting() || state != BluetoothDevice.BOND_BONDED) {
             return;
         }
 
-        bluetoothClassicConnector.connect(device);
+        connector.connect(device);
     }
 
     public void startScan() {
@@ -114,6 +114,6 @@ public class BluetoothService implements BroadcastReceiveListener {
 
     public void onDestroy() {
         context.unregisterReceiver(bluetoothReceiver);
-        bluetoothClassicConnector.disconnect();
+        connector.disconnect();
     }
 }

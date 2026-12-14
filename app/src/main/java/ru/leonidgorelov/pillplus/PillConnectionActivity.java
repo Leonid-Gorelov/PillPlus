@@ -45,9 +45,9 @@ public class PillConnectionActivity extends AppCompatActivity {
 //            switch (intent.getAction()) {
 //                case BluetoothDevice.ACTION_FOUND:
 //                    if ("SmartPill_ESP32".equals(device.getName())) {
-    /// /                        SharedPreferences sharedPreferences = getSharedPreferences("s", MODE_PRIVATE);
-    /// /
-    /// /                        sharedPreferences.edit().putString("device", device.getAddress()).apply();
+////                        SharedPreferences sharedPreferences = getSharedPreferences("s", MODE_PRIVATE);
+////
+////                        sharedPreferences.edit().putString("device", device.getAddress()).apply();
 //
 //                        connectOrPair(device);
 //                    }
@@ -81,7 +81,7 @@ public class PillConnectionActivity extends AppCompatActivity {
 
         adapter = BluetoothAdapter.getDefaultAdapter();
         bluetoothService = new BluetoothService();
-        bluetoothService.init(this);
+        bluetoothService.init(this, new BluetoothFactory());
 
         //registerBluetoothReceiver();
 
@@ -100,7 +100,7 @@ public class PillConnectionActivity extends AppCompatActivity {
 //        }
 
         binding.connectButton.setOnClickListener(view -> {
-            bluetoothService.startScan();
+             bluetoothService.startScan();
         });
 
 //        binding.test.setOnClickListener(view -> {
