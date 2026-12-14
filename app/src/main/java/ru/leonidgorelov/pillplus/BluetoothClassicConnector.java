@@ -3,10 +3,9 @@ package ru.leonidgorelov.pillplus;
 import android.bluetooth.BluetoothDevice;
 import android.bluetooth.BluetoothSocket;
 
-import java.util.ArrayList;
 import java.util.UUID;
 
-public class BluetoothClassicConnector implements Connectable, DeviceConnectListener, DeviceDisconnectListener, BroadcastReceiveListener {
+public class BluetoothClassicConnector implements Connectable {
     private final UUID SPP_UUID = UUID.fromString("00001101-0000-1000-8000-00805F9B34FB");
     public static final String TARGET_NAME = "SmartPill_ESP32";
     private BluetoothDevice deviceToConnect;
@@ -95,7 +94,7 @@ public class BluetoothClassicConnector implements Connectable, DeviceConnectList
 
     @Override
     public void onReceive(BluetoothDevice device, String action, int state) {
-        if(device != null){
+        if (device != null) {
             connectOrPair(device);
         }
     }

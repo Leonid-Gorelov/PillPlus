@@ -1,14 +1,12 @@
 package ru.leonidgorelov.pillplus;
 
 import android.Manifest;
-import android.bluetooth.BluetoothAdapter;
-import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
-import android.util.Log;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
@@ -21,11 +19,10 @@ import com.google.android.material.bottomsheet.BottomSheetDialog;
 import java.util.Calendar;
 
 import ru.leonidgorelov.pillplus.databinding.ActivityMainBinding;
-import ru.leonidgorelov.pillplus.databinding.ActivityPillConnectionBinding;
 import ru.leonidgorelov.pillplus.databinding.DialogTimePickerBinding;
 
 public class MainActivity extends AppCompatActivity {
-    private final int REQUEST_PERMISSIONS = 67;
+    private final int REQUEST_PERMISSIONS_CODE = 67;
     private BluetoothService bluetoothService;
 
     @Override
@@ -34,7 +31,7 @@ public class MainActivity extends AppCompatActivity {
 
         ActivityMainBinding binding = ActivityMainBinding.inflate(getLayoutInflater());
 
-        setContentView(binding.getRoot());
+        //setContentView(binding.getRoot());
 
         EdgeToEdge.enable(this);
         setContentView(binding.getRoot());
@@ -45,11 +42,11 @@ public class MainActivity extends AppCompatActivity {
         });
 
         if (!hasPermissions()) {
-            ActivityCompat.requestPermissions(this, neededPermissions(), REQUEST_PERMISSIONS);
+            ActivityCompat.requestPermissions(this, neededPermissions(), REQUEST_PERMISSIONS_CODE);
+        } else {
+            bluetoothService = new BluetoothService();
+            bluetoothService.init(this);
         }
-
-        bluetoothService = new BluetoothService();
-        bluetoothService.init(this);
 
         binding.connectButton.setOnClickListener(view -> {
             bluetoothService.startScan();
@@ -84,6 +81,16 @@ public class MainActivity extends AppCompatActivity {
         super.onDestroy();
 
         bluetoothService.onDestroy();
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults, int deviceId) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults, deviceId);
+
+        if (requestCode == REQUEST_PERMISSIONS_CODE) {
+            bluetoothService = new BluetoothService();
+            bluetoothService.init(this);
+        }
     }
 
     private String[] neededPermissions() {

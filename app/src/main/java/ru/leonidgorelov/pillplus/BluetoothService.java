@@ -9,10 +9,8 @@ import android.content.IntentFilter;
 
 import androidx.core.content.ContextCompat;
 
-import java.util.ArrayList;
-
 public class BluetoothService implements BroadcastReceiveListener {
-    private BluetoothClassicConnector bluetoothClassicConnector;
+    private Connectable bluetoothClassicConnector;
     private BluetoothScanner bluetoothScanner;
     private BluetoothDataChannel bluetoothDataChannel;
     CurrentTimeSender currentTimeSender;
@@ -52,7 +50,7 @@ public class BluetoothService implements BroadcastReceiveListener {
 
     public void init(Context context) {
         this.context = context;
-        this.broadcastReceiveListeners = broadcastReceiveListeners;
+        //this.broadcastReceiveListeners = broadcastReceiveListeners;
 
         registerBluetoothReceiver();
         adapter = BluetoothAdapter.getDefaultAdapter();

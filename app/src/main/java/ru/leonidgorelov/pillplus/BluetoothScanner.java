@@ -5,10 +5,10 @@ import android.bluetooth.BluetoothSocket;
 
 public class BluetoothScanner implements DeviceConnectListener {
     private BluetoothAdapter adapter;
-    private BluetoothClassicConnector bluetoothClassicConnector;
+    private Connectable bluetoothClassicConnector;
 
 
-    public void init(BluetoothAdapter adapter, BluetoothClassicConnector bluetoothClassicConnector) {
+    public void init(BluetoothAdapter adapter, Connectable bluetoothClassicConnector) {
         this.adapter = adapter;
         this.bluetoothClassicConnector = bluetoothClassicConnector;
     }
